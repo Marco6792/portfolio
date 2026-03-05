@@ -1,180 +1,118 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Button } from "@/components/ui/button";
-import { FileText, Github, Linkedin, Code2, Briefcase, Layers } from "lucide-react";
+import { Briefcase, Code2, Layers, Github, Linkedin, FileText } from "lucide-react";
 
 const stats = [
-  {
-    label: "Years of Experience",
-    value: "4+",
-    icon: Briefcase,
-    color: "text-indigo-600 dark:text-indigo-400",
-    bg: "bg-indigo-50 dark:bg-indigo-950/50",
-  },
-  {
-    label: "Projects Completed",
-    value: "20+",
-    icon: Layers,
-    color: "text-violet-600 dark:text-violet-400",
-    bg: "bg-violet-50 dark:bg-violet-950/50",
-  },
-  {
-    label: "Technologies",
-    value: "15+",
-    icon: Code2,
-    color: "text-emerald-600 dark:text-emerald-400",
-    bg: "bg-emerald-50 dark:bg-emerald-950/50",
-  },
+  { icon: Briefcase, value: "4+", label: "Years of Experience", color: "text-blue-400", bg: "bg-blue-500/10" },
+  { icon: Layers, value: "20+", label: "Projects Completed", color: "text-cyan-400", bg: "bg-cyan-500/10" },
+  { icon: Code2, value: "15+", label: "Technologies", color: "text-indigo-400", bg: "bg-indigo-500/10" },
 ];
 
 export function About() {
   return (
-    <section id="about" className="py-24 bg-white dark:bg-[#060c1a]">
-      <div className="container mx-auto px-4">
+    <section id="about" className="py-24 relative">
+      <div className="max-w-6xl mx-auto px-6">
+        {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="max-w-5xl mx-auto"
+          className="text-center mb-16"
         >
-          {/* Header */}
-          <div className="text-center space-y-3 mb-16">
-            <p className="text-sm font-semibold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">
-              Who I Am
-            </p>
-            <h2 className="text-4xl md:text-5xl font-bold text-slate-900 dark:text-white">
-              About Me
-            </h2>
-            <p className="text-slate-500 dark:text-slate-400 text-lg max-w-xl mx-auto">
-              Turning ideas into reality through clean, purposeful code
-            </p>
-          </div>
+          <p className="section-label">// who_i_am</p>
+          <h2 className="text-4xl md:text-5xl font-bold gradient-text">About Me</h2>
+        </motion.div>
 
-          <div className="grid md:grid-cols-2 gap-12 items-start">
-            {/* Text + Buttons */}
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              className="space-y-6"
-            >
-              <p className="text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
+        <div className="grid md:grid-cols-2 gap-12 items-start">
+          {/* Text */}
+          <motion.div
+            initial={{ opacity: 0, x: -24 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+          >
+            <div className="glass rounded-2xl p-8 space-y-5">
+              <p className="text-white/60 leading-relaxed">
                 I&apos;m a passionate{" "}
-                <span className="text-indigo-600 dark:text-indigo-400 font-semibold">
-                  Full Stack Developer
-                </span>{" "}
-                with expertise in the MERN stack. With a strong foundation in
-                JavaScript and TypeScript, I create modern web applications that
-                are both beautiful and functional.
+                <span className="text-blue-400 font-semibold">Full Stack Developer</span>{" "}
+                with expertise in the MERN stack. With a strong foundation in JavaScript and
+                TypeScript, I build modern web applications that are both beautiful and functional.
               </p>
-              <p className="text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
-                My experience spans across web and mobile development, with a
-                focus on React, React Native, Node.js, and MongoDB. I&apos;m
-                dedicated to writing clean, maintainable code and creating
-                exceptional user experiences.
+              <p className="text-white/60 leading-relaxed">
+                My experience spans web and mobile development, with a focus on React,
+                React Native, Node.js, and MongoDB — always aiming for clean, maintainable code
+                and exceptional user experiences.
               </p>
 
-              {/* Highlights */}
-              <ul className="space-y-2 text-slate-600 dark:text-slate-400">
+              <ul className="space-y-2.5">
                 {[
-                  "MERN Stack specialist",
-                  "React Native mobile development",
-                  "TypeScript & modern tooling",
-                  "UI/UX focused development",
+                  "MERN Stack specialist with production experience",
+                  "React Native for cross-platform mobile apps",
+                  "TypeScript-first development approach",
+                  "Performance and UX focused",
                 ].map((item) => (
-                  <li key={item} className="flex items-center gap-2.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 flex-shrink-0" />
+                  <li key={item} className="flex items-center gap-3 text-white/45 text-sm">
+                    <span className="w-1.5 h-1.5 rounded-full bg-blue-400 flex-shrink-0" />
                     {item}
                   </li>
                 ))}
               </ul>
 
               <div className="flex flex-wrap gap-3 pt-2">
-                <Button
-                  asChild
-                  className="rounded-full bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white shadow-md shadow-indigo-500/20"
+                <a
+                  href="/resume.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white text-sm rounded-full font-medium transition-all glow-blue-sm"
                 >
-                  <a
-                    href="/resume.pdf"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-2"
-                  >
-                    <FileText className="h-4 w-4" />
-                    Download Resume
-                  </a>
-                </Button>
-                <Button
-                  variant="outline"
-                  asChild
-                  className="rounded-full hover:border-indigo-400 dark:hover:border-indigo-600 hover:text-indigo-600 dark:hover:text-indigo-400"
+                  <FileText size={14} /> Resume
+                </a>
+                <a
+                  href="https://github.com/Marco6792"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 glass text-white/60 hover:text-white text-sm rounded-full font-medium transition-all"
                 >
-                  <a
-                    href="https://github.com/Marco6792"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-2"
-                  >
-                    <Github className="h-4 w-4" />
-                    GitHub
-                  </a>
-                </Button>
-                <Button
-                  variant="outline"
-                  asChild
-                  className="rounded-full hover:border-indigo-400 dark:hover:border-indigo-600 hover:text-indigo-600 dark:hover:text-indigo-400"
+                  <Github size={14} /> GitHub
+                </a>
+                <a
+                  href="https://linkedin.com/in/marco223"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 glass text-white/60 hover:text-white text-sm rounded-full font-medium transition-all"
                 >
-                  <a
-                    href="https://linkedin.com/in/marco223"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-2"
-                  >
-                    <Linkedin className="h-4 w-4" />
-                    LinkedIn
-                  </a>
-                </Button>
+                  <Linkedin size={14} /> LinkedIn
+                </a>
               </div>
-            </motion.div>
+            </div>
+          </motion.div>
 
-            {/* Stats */}
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="grid grid-cols-1 gap-4"
-            >
-              {stats.map((stat, index) => (
-                <motion.div
-                  key={stat.label}
-                  initial={{ opacity: 0, y: 15 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: 0.1 + index * 0.12 }}
-                  className="group flex items-center gap-5 p-6 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/70 dark:border-slate-700/40 hover:shadow-md transition-all duration-300 hover:-translate-y-0.5"
+          {/* Stats */}
+          <div className="space-y-4">
+            {stats.map((stat, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, x: 24 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1, duration: 0.5 }}
+                whileHover={{ scale: 1.02 }}
+                className="glass rounded-2xl p-6 flex items-center gap-6 border border-white/5 hover:border-blue-500/25 transition-all duration-300 group"
+              >
+                <div
+                  className={`w-14 h-14 rounded-2xl ${stat.bg} flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300`}
                 >
-                  <div
-                    className={`flex-shrink-0 w-14 h-14 rounded-2xl ${stat.bg} flex items-center justify-center ${stat.color}`}
-                  >
-                    <stat.icon size={24} />
-                  </div>
-                  <div>
-                    <p className="text-4xl font-bold text-slate-900 dark:text-white">
-                      {stat.value}
-                    </p>
-                    <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
-                      {stat.label}
-                    </p>
-                  </div>
-                </motion.div>
-              ))}
-            </motion.div>
+                  <stat.icon size={24} className={stat.color} />
+                </div>
+                <div>
+                  <p className={`text-4xl font-bold ${stat.color}`}>{stat.value}</p>
+                  <p className="text-white/40 text-sm mt-0.5">{stat.label}</p>
+                </div>
+              </motion.div>
+            ))}
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );
