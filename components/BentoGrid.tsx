@@ -10,9 +10,9 @@ const items = [
     description: "Pixel-perfect UIs with React, Next.js and modern CSS frameworks",
     stat: "3+ Years",
     className: "md:col-span-2 md:row-span-2",
-    color: "text-blue-400",
-    bg: "bg-blue-500/10",
-    border: "hover:border-blue-500/30",
+    color: "text-emerald-600 dark:text-emerald-400",
+    bg: "bg-emerald-500/10",
+    border: "hover:border-emerald-500/30",
   },
   {
     icon: Briefcase,
@@ -20,9 +20,9 @@ const items = [
     description: "4+ years crafting digital solutions across industries",
     stat: "4+",
     className: "",
-    color: "text-emerald-400",
-    bg: "bg-emerald-500/10",
-    border: "hover:border-emerald-500/30",
+    color: "text-teal-600 dark:text-teal-400",
+    bg: "bg-teal-500/10",
+    border: "hover:border-teal-500/30",
   },
   {
     icon: Star,
@@ -30,7 +30,7 @@ const items = [
     description: "20+ successful projects delivered worldwide",
     stat: "20+",
     className: "",
-    color: "text-amber-400",
+    color: "text-amber-600 dark:text-amber-400",
     bg: "bg-amber-500/10",
     border: "hover:border-amber-500/30",
   },
@@ -40,7 +40,7 @@ const items = [
     description: "Pushing boundaries with emerging technologies",
     stat: null,
     className: "",
-    color: "text-pink-400",
+    color: "text-pink-600 dark:text-pink-400",
     bg: "bg-pink-500/10",
     border: "hover:border-pink-500/30",
   },
@@ -50,7 +50,7 @@ const items = [
     description: "Lighthouse 100 scores, optimised for speed",
     stat: "100",
     className: "md:col-span-2",
-    color: "text-yellow-400",
+    color: "text-yellow-600 dark:text-yellow-400",
     bg: "bg-yellow-500/10",
     border: "hover:border-yellow-500/30",
   },
@@ -60,7 +60,7 @@ const items = [
     description: "Agile teams, code reviews, open source contributions",
     stat: null,
     className: "",
-    color: "text-cyan-400",
+    color: "text-cyan-600 dark:text-cyan-400",
     bg: "bg-cyan-500/10",
     border: "hover:border-cyan-500/30",
   },
@@ -89,10 +89,10 @@ export function BentoGrid() {
               viewport={{ once: true }}
               transition={{ delay: i * 0.07 }}
               whileHover={{ scale: 1.01 }}
-              className={`glass rounded-2xl p-6 flex flex-col justify-between border border-white/5 ${item.border} transition-all duration-300 group overflow-hidden relative ${item.className}`}
+              className={`glass rounded-2xl p-6 flex flex-col justify-between ${item.border} transition-all duration-300 group overflow-hidden relative ${item.className}`}
             >
               {/* Shimmer on hover */}
-              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/[0.03] to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
+              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/[0.04] to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
 
               <div className={`w-10 h-10 rounded-xl ${item.bg} flex items-center justify-center flex-shrink-0`}>
                 <item.icon size={19} className={item.color} />
@@ -102,8 +102,8 @@ export function BentoGrid() {
                 {item.stat && (
                   <p className={`text-3xl font-bold ${item.color} mb-0.5`}>{item.stat}</p>
                 )}
-                <p className="text-white/80 font-semibold text-base">{item.title}</p>
-                <p className="text-white/35 text-sm mt-1 leading-snug">{item.description}</p>
+                <p className="fg-1 font-semibold text-base">{item.title}</p>
+                <p className="fg-3 text-sm mt-1 leading-snug">{item.description}</p>
               </div>
             </motion.div>
           ))}

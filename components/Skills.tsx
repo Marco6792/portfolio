@@ -17,7 +17,7 @@ import { TbBrandReactNative } from "react-icons/tb";
 const skills = [
   { name: "React", icon: FaReact, color: "#61DAFB" },
   { name: "React Native", icon: TbBrandReactNative, color: "#61DAFB" },
-  { name: "Next.js", icon: SiNextdotjs, color: "#FFFFFF" },
+  { name: "Next.js", icon: SiNextdotjs, color: "#10B981" },
   { name: "TypeScript", icon: SiTypescript, color: "#3178C6" },
   { name: "JavaScript", icon: FaJs, color: "#F7DF1E" },
   { name: "Node.js", icon: FaNodeJs, color: "#339933" },
@@ -41,7 +41,7 @@ export function Skills() {
         >
           <p className="section-label">{"// tech_stack"}</p>
           <h2 className="text-4xl md:text-5xl font-bold gradient-text">Skills &amp; Technologies</h2>
-          <p className="text-white/35 mt-3 text-base">Tools I use to bring ideas to life</p>
+          <p className="fg-3 mt-3 text-base">Tools I use to bring ideas to life</p>
         </motion.div>
 
         <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-4 max-w-4xl mx-auto">
@@ -53,13 +53,13 @@ export function Skills() {
               viewport={{ once: true }}
               transition={{ delay: i * 0.05 }}
               whileHover={{ scale: 1.08, y: -5 }}
-              className="glass rounded-2xl p-4 flex flex-col items-center gap-3 border border-white/5 hover:border-blue-500/25 transition-all duration-300 cursor-default group"
+              className="glass rounded-2xl p-4 flex flex-col items-center gap-3 hover:border-emerald-500/25 transition-all duration-300 cursor-default group"
             >
               <skill.icon
                 className="w-9 h-9 transition-transform group-hover:scale-110 duration-300"
                 style={{ color: skill.color }}
               />
-              <span className="text-white/45 text-xs text-center font-medium leading-tight group-hover:text-white/70 transition-colors">
+              <span className="fg-3 text-xs text-center font-medium leading-tight group-hover:fg-2 transition-colors">
                 {skill.name}
               </span>
             </motion.div>

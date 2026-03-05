@@ -1,8 +1,9 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Sun, Moon } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useTheme } from "next-themes";
 import Image from "next/image";
 
 const navItems = [
@@ -16,8 +17,11 @@ const navItems = [
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  const { theme, setTheme } = useTheme();
 
   useEffect(() => {
+    setMounted(true);
     const handleScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
@@ -33,14 +37,12 @@ export function Navbar() {
       <div className="max-w-6xl mx-auto px-6 pt-4">
         <div
           className={`flex items-center justify-between px-5 py-3 rounded-2xl transition-all duration-300 ${
-            scrolled
-              ? "glass border border-white/10 shadow-lg shadow-black/20"
-              : "bg-transparent"
+            scrolled ? "glass shadow-lg shadow-black/10" : "bg-transparent"
           }`}
         >
           {/* Logo */}
           <a href="#home" className="flex items-center gap-3 group">
-            <div className="relative w-8 h-8 rounded-full overflow-hidden ring-2 ring-blue-500/30 group-hover:ring-blue-400/60 transition-all duration-300">
+            <div className="relative w-8 h-8 rounded-full overflow-hidden ring-2 ring-emerald-500/30 group-hover:ring-emerald-400/60 transition-all duration-300">
               <Image
                 src="/Gemini_Generated_Image_uzdjshuzdjshuzdj.png"
                 alt="Marco"
@@ -57,24 +59,34 @@ export function Navbar() {
               <a
                 key={item.name}
                 href={item.href}
-                className="relative px-4 py-1.5 text-sm text-white/50 hover:text-white/90 transition-colors duration-200 group"
+                className="relative px-4 py-1.5 text-sm fg-2 hover:fg-1 transition-colors duration-200 group"
               >
                 {item.name}
-                <span className="absolute bottom-0 left-4 right-4 h-px bg-blue-400 scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
+                <span className="absolute bottom-0 left-4 right-4 h-px bg-emerald-500 scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
               </a>
             ))}
           </div>
 
-          {/* CTA + mobile toggle */}
-          <div className="flex items-center gap-3">
+          {/* Right side: theme toggle + CTA */}
+          <div className="flex items-center gap-2">
+            {mounted && (
+              <button
+                onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+                aria-label="Toggle theme"
+                className="p-2 rounded-full glass fg-2 hover:fg-1 transition-colors duration-200"
+              >
+                {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
+              </button>
+            )}
             <a
               href="#contact"
-              className="hidden md:inline-flex items-center px-5 py-2 rounded-full glass-blue text-blue-300 text-sm hover:bg-blue-500/20 transition-all duration-300 border border-blue-500/30"
+              className="hidden md:inline-flex items-center px-5 py-2 rounded-full glass-accent text-sm font-medium transition-all duration-300"
+              style={{ color: "var(--accent-color)" }}
             >
               Hire Me
             </a>
             <button
-              className="md:hidden p-2 text-white/60 hover:text-white transition-colors"
+              className="md:hidden p-2 fg-2 hover:fg-1 transition-colors"
               onClick={() => setIsOpen(!isOpen)}
               aria-label="Toggle menu"
             >
@@ -91,14 +103,17 @@ export function Navbar() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -8, scale: 0.98 }}
               transition={{ duration: 0.18 }}
-              className="mt-2 glass rounded-2xl border border-white/10 p-3"
+              className="mt-2 glass rounded-2xl p-3"
             >
               {navItems.map((item) => (
                 <a
                   key={item.name}
                   href={item.href}
                   onClick={() => setIsOpen(false)}
-                  className="block px-4 py-2.5 text-sm text-white/60 hover:text-blue-400 rounded-xl transition-colors"
+                  className="block px-4 py-2.5 text-sm fg-2 rounded-xl transition-colors"
+                  style={{ ["--hover-color" as string]: "var(--accent-color)" }}
+                  onMouseEnter={(e) => (e.currentTarget.style.color = "var(--accent-color)")}
+                  onMouseLeave={(e) => (e.currentTarget.style.color = "")}
                 >
                   {item.name}
                 </a>

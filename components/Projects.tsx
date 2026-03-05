@@ -11,8 +11,8 @@ const projects = [
     tech: ["React", "Node.js", "MongoDB", "Express"],
     github: "https://github.com/Marco6792/ecommerce",
     demo: "https://demo.vercel.store",
-    gradient: "from-blue-600/40 to-indigo-600/40",
-    glow: "hover:border-blue-500/40",
+    gradient: "from-emerald-500/40 to-teal-500/40",
+    border: "hover:border-emerald-500/40",
   },
   {
     title: "AI-Powered Chat App",
@@ -21,8 +21,8 @@ const projects = [
     tech: ["Next.js", "Socket.io", "OpenAI API", "MongoDB"],
     github: "https://github.com/Marco6792/chat-ai",
     demo: "https://chat-ai-demo.vercel.app",
-    gradient: "from-violet-600/40 to-purple-600/40",
-    glow: "hover:border-violet-500/40",
+    gradient: "from-violet-500/40 to-purple-500/40",
+    border: "hover:border-violet-500/40",
   },
   {
     title: "Smart Home Dashboard",
@@ -31,8 +31,8 @@ const projects = [
     tech: ["React", "TypeScript", "MQTT", "Chart.js"],
     github: "https://github.com/Marco6792/smart-home",
     demo: "https://smart-home-dashboard.vercel.app",
-    gradient: "from-emerald-600/40 to-teal-600/40",
-    glow: "hover:border-emerald-500/40",
+    gradient: "from-cyan-500/40 to-sky-500/40",
+    border: "hover:border-cyan-500/40",
   },
   {
     title: "Restaurant Management",
@@ -41,8 +41,8 @@ const projects = [
     tech: ["React", "Express.js", "PostgreSQL", "Docker"],
     github: "https://github.com/Marco6792/restaurant-system",
     demo: "https://restaurant-system-demo.vercel.app",
-    gradient: "from-orange-600/40 to-amber-600/40",
-    glow: "hover:border-orange-500/40",
+    gradient: "from-orange-500/40 to-amber-500/40",
+    border: "hover:border-orange-500/40",
   },
   {
     title: "Financial Portfolio Tracker",
@@ -51,8 +51,8 @@ const projects = [
     tech: ["Next.js", "Python", "FastAPI", "TensorFlow"],
     github: "https://github.com/Marco6792/finance-tracker",
     demo: "https://finance-portfolio-demo.vercel.app",
-    gradient: "from-cyan-600/40 to-sky-600/40",
-    glow: "hover:border-cyan-500/40",
+    gradient: "from-pink-500/40 to-rose-500/40",
+    border: "hover:border-pink-500/40",
   },
 ];
 
@@ -68,7 +68,7 @@ export function Projects() {
         >
           <p className="section-label">{"// featured_work"}</p>
           <h2 className="text-4xl md:text-5xl font-bold gradient-text">Projects</h2>
-          <p className="text-white/35 mt-3 text-base">Things I&apos;ve built</p>
+          <p className="fg-3 mt-3 text-base">Things I&apos;ve built</p>
         </motion.div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -80,17 +80,18 @@ export function Projects() {
               viewport={{ once: true }}
               transition={{ delay: i * 0.08 }}
               whileHover={{ y: -6 }}
-              className={`glass rounded-2xl overflow-hidden border border-white/5 ${project.glow} transition-all duration-300 group flex flex-col`}
+              className={`glass rounded-2xl overflow-hidden ${project.border} transition-all duration-300 group flex flex-col`}
             >
               {/* Gradient header */}
               <div className={`relative h-36 bg-gradient-to-br ${project.gradient} overflow-hidden`}>
-                {/* Hover icon overlay */}
                 <div className="absolute inset-0 flex items-center justify-center gap-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                   <a
                     href={project.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-10 h-10 glass rounded-full flex items-center justify-center text-white hover:text-blue-300 transition-colors"
+                    className="w-10 h-10 glass rounded-full flex items-center justify-center fg-1 transition-colors"
+                    onMouseEnter={(e) => (e.currentTarget.style.color = "var(--accent-color)")}
+                    onMouseLeave={(e) => (e.currentTarget.style.color = "")}
                     aria-label="GitHub"
                   >
                     <Github size={17} />
@@ -99,7 +100,9 @@ export function Projects() {
                     href={project.demo}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-10 h-10 glass rounded-full flex items-center justify-center text-white hover:text-blue-300 transition-colors"
+                    className="w-10 h-10 glass rounded-full flex items-center justify-center fg-1 transition-colors"
+                    onMouseEnter={(e) => (e.currentTarget.style.color = "var(--accent-color)")}
+                    onMouseLeave={(e) => (e.currentTarget.style.color = "")}
                     aria-label="Live Demo"
                   >
                     <ExternalLink size={17} />
@@ -110,10 +113,12 @@ export function Projects() {
               {/* Content */}
               <div className="flex flex-col flex-grow p-6 gap-4">
                 <div className="flex-grow space-y-2">
-                  <h3 className="font-semibold text-white/90 text-lg leading-snug group-hover:text-blue-300 transition-colors duration-200">
+                  <h3
+                    className="font-semibold fg-1 text-lg leading-snug transition-colors duration-200 group-hover:text-emerald-600 dark:group-hover:text-emerald-400"
+                  >
                     {project.title}
                   </h3>
-                  <p className="text-white/40 text-sm leading-relaxed">{project.description}</p>
+                  <p className="fg-3 text-sm leading-relaxed">{project.description}</p>
                 </div>
 
                 {/* Tech badges */}
@@ -121,7 +126,8 @@ export function Projects() {
                   {project.tech.map((t) => (
                     <span
                       key={t}
-                      className="px-2.5 py-0.5 rounded-full glass-blue text-blue-300/70 text-xs"
+                      className="px-2.5 py-0.5 rounded-full glass-accent text-xs font-medium"
+                      style={{ color: "var(--accent-color)" }}
                     >
                       {t}
                     </span>
@@ -129,12 +135,14 @@ export function Projects() {
                 </div>
 
                 {/* Footer */}
-                <div className="flex items-center gap-5 pt-2 border-t border-white/5">
+                <div className="flex items-center gap-5 pt-2 border-t border-black/5 dark:border-white/5">
                   <a
                     href={project.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-1.5 text-white/35 hover:text-blue-400 text-sm transition-colors"
+                    className="flex items-center gap-1.5 fg-3 text-sm transition-colors"
+                    onMouseEnter={(e) => (e.currentTarget.style.color = "var(--accent-color)")}
+                    onMouseLeave={(e) => (e.currentTarget.style.color = "")}
                   >
                     <Github size={13} /> Source
                   </a>
@@ -142,7 +150,9 @@ export function Projects() {
                     href={project.demo}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-1.5 text-white/35 hover:text-blue-400 text-sm transition-colors"
+                    className="flex items-center gap-1.5 fg-3 text-sm transition-colors"
+                    onMouseEnter={(e) => (e.currentTarget.style.color = "var(--accent-color)")}
+                    onMouseLeave={(e) => (e.currentTarget.style.color = "")}
                   >
                     <ExternalLink size={13} /> Live Demo
                   </a>
