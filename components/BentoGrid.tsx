@@ -76,7 +76,7 @@ export function BentoGrid() {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <p className="section-label">// what_i_bring</p>
+          <p className="section-label">{"// what_i_bring"}</p>
           <h2 className="text-4xl md:text-5xl font-bold gradient-text">What I Do</h2>
         </motion.div>
 

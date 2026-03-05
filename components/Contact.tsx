@@ -59,7 +59,7 @@ export function Contact() {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <p className="section-label">// get_in_touch</p>
+          <p className="section-label">{"// get_in_touch"}</p>
           <h2 className="text-4xl md:text-5xl font-bold gradient-text">Let&apos;s Work Together</h2>
           <p className="text-white/35 mt-3 text-base">Have a project in mind? Let&apos;s talk.</p>
         </motion.div>

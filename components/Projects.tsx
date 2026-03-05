@@ -66,7 +66,7 @@ export function Projects() {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <p className="section-label">// featured_work</p>
+          <p className="section-label">{"// featured_work"}</p>
           <h2 className="text-4xl md:text-5xl font-bold gradient-text">Projects</h2>
           <p className="text-white/35 mt-3 text-base">Things I&apos;ve built</p>
         </motion.div>

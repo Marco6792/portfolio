@@ -39,7 +39,7 @@ export function Skills() {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <p className="section-label">// tech_stack</p>
+          <p className="section-label">{"// tech_stack"}</p>
           <h2 className="text-4xl md:text-5xl font-bold gradient-text">Skills &amp; Technologies</h2>
           <p className="text-white/35 mt-3 text-base">Tools I use to bring ideas to life</p>
         </motion.div>

@@ -20,7 +20,7 @@ export function About() {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <p className="section-label">// who_i_am</p>
+          <p className="section-label">{"// who_i_am"}</p>
           <h2 className="text-4xl md:text-5xl font-bold gradient-text">About Me</h2>
         </motion.div>
 
