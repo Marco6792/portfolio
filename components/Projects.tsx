@@ -1,136 +1,167 @@
-"use client"
-import { motion } from 'framer-motion'
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import { Github, ExternalLink } from "lucide-react"
-import Image from 'next/image'
+"use client";
+
+import { motion } from "framer-motion";
+import { Github, ExternalLink } from "lucide-react";
 
 const projects = [
   {
-    title: 'E-Commerce Platform',
-    description: 'A full-stack MERN application with authentication, payment integration, and real-time inventory management.',
-    tech: ['React', 'Node.js', 'MongoDB', 'Express'],
-    image: '/project1.jpg',
-    github: 'https://github.com/Marco6792/ecommerce',
-    demo: 'https://demo.vercel.store'
+    title: "E-Commerce Platform",
+    description:
+      "Full-stack MERN application with authentication, payment integration, and real-time inventory management.",
+    tech: ["React", "Node.js", "MongoDB", "Express"],
+    github: "https://github.com/Marco6792/ecommerce",
+    demo: "https://demo.vercel.store",
+    gradient: "from-emerald-500/40 to-teal-500/40",
+    border: "hover:border-emerald-500/40",
   },
   {
-    title: 'AI-Powered Chat Application',
-    description: 'A real-time chat platform with AI-driven features including sentiment analysis, language translation, and smart responses. Built with modern web technologies and WebSocket for real-time communication.',
-    tech: ['Next.js', 'Socket.io', 'OpenAI API', 'MongoDB', 'TailwindCSS'],
-    image: '/chat-app.jpg',
-    github: 'https://github.com/Marco6792/chat-ai',
-    demo: 'https://chat-ai-demo.vercel.app'
+    title: "AI-Powered Chat App",
+    description:
+      "Real-time chat with AI assistant, sentiment analysis, and smart responses via WebSockets.",
+    tech: ["Next.js", "Socket.io", "OpenAI API", "MongoDB"],
+    github: "https://github.com/Marco6792/chat-ai",
+    demo: "https://chat-ai-demo.vercel.app",
+    gradient: "from-violet-500/40 to-purple-500/40",
+    border: "hover:border-violet-500/40",
   },
   {
-    title: 'Smart Home Dashboard',
-    description: 'A comprehensive IoT dashboard for monitoring and controlling smart home devices. Features real-time data visualization, device management, and automated scheduling.',
-    tech: ['React', 'TypeScript', 'Node.js', 'MQTT', 'Chart.js'],
-    image: '/smart-home.jpg',
-    github: 'https://github.com/Marco6792/smart-home',
-    demo: 'https://smart-home-dashboard.vercel.app'
+    title: "Smart Home Dashboard",
+    description:
+      "IoT dashboard for monitoring and controlling smart home devices with real-time data visualisation.",
+    tech: ["React", "TypeScript", "MQTT", "Chart.js"],
+    github: "https://github.com/Marco6792/smart-home",
+    demo: "https://smart-home-dashboard.vercel.app",
+    gradient: "from-cyan-500/40 to-sky-500/40",
+    border: "hover:border-cyan-500/40",
   },
   {
-    title: 'Restaurant Management System',
-    description: 'Full-stack application for restaurant management including order processing, inventory tracking, and analytics. Features real-time order updates and staff management.',
-    tech: ['React', 'Express.js', 'PostgreSQL', 'Redis', 'Docker'],
-    image: '/resturant-app.jpg',
-    github: 'https://github.com/Marco6792/restaurant-system',
-    demo: 'https://restaurant-system-demo.vercel.app'
+    title: "Restaurant Management",
+    description:
+      "Complete restaurant system with order processing, inventory tracking, and real-time analytics.",
+    tech: ["React", "Express.js", "PostgreSQL", "Docker"],
+    github: "https://github.com/Marco6792/restaurant-system",
+    demo: "https://restaurant-system-demo.vercel.app",
+    gradient: "from-orange-500/40 to-amber-500/40",
+    border: "hover:border-orange-500/40",
   },
   {
-    title: 'Financial Portfolio Tracker',
-    description: 'A sophisticated investment portfolio tracking application with real-time market data, portfolio analysis, and predictive analytics using machine learning.',
-    tech: ['Next.js', 'Python', 'FastAPI', 'TensorFlow', 'AWS'],
-    image: '/finance-app.jpg',
-    github: 'https://github.com/Marco6792/finance-tracker',
-    demo: 'https://finance-portfolio-demo.vercel.app'
-  }
-]
-
-
-
-
+    title: "Financial Portfolio Tracker",
+    description:
+      "Investment tracker with real-time market data, AI-powered insights, and TensorFlow predictions.",
+    tech: ["Next.js", "Python", "FastAPI", "TensorFlow"],
+    github: "https://github.com/Marco6792/finance-tracker",
+    demo: "https://finance-portfolio-demo.vercel.app",
+    gradient: "from-pink-500/40 to-rose-500/40",
+    border: "hover:border-pink-500/40",
+  },
+];
 
 export function Projects() {
   return (
-    <section id="projects" className="py-20">
-      <div className="container mx-auto px-4">
+    <section id="projects" className="py-24 relative">
+      <div className="max-w-6xl mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center mb-12 space-y-4"
+          className="text-center mb-16"
         >
-          <h2 className="text-3xl md:text-4xl font-bold">
-            Featured Projects 
-          </h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto">
-            Here are some of my recent projects that showcase my skills and experience.
-          </p>
+          <p className="section-label">{"// featured_work"}</p>
+          <h2 className="text-4xl md:text-5xl font-bold gradient-text">Projects</h2>
+          <p className="fg-3 mt-3 text-base">Things I&apos;ve built</p>
         </motion.div>
-        
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {projects.map((project, index) => (
+
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {projects.map((project, i) => (
             <motion.div
-              key={project.title}
-              initial={{ opacity: 0, y: 20 }}
+              key={i}
+              initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: index * 0.2 }}
+              transition={{ delay: i * 0.08 }}
+              whileHover={{ y: -6 }}
+              className={`glass rounded-2xl overflow-hidden ${project.border} transition-all duration-300 group flex flex-col`}
             >
-              <Card className="h-full flex flex-col overflow-hidden">
-                <div className="relative w-full h-48">
-                  <Image
-                    src={project.image}
-                    alt={project.title}
-                    fill
-                    className="object-cover"
-                  />
+              {/* Gradient header */}
+              <div className={`relative h-36 bg-gradient-to-br ${project.gradient} overflow-hidden`}>
+                <div className="absolute inset-0 flex items-center justify-center gap-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-10 h-10 glass rounded-full flex items-center justify-center fg-1 transition-colors"
+                    onMouseEnter={(e) => (e.currentTarget.style.color = "var(--accent-color)")}
+                    onMouseLeave={(e) => (e.currentTarget.style.color = "")}
+                    aria-label="GitHub"
+                  >
+                    <Github size={17} />
+                  </a>
+                  <a
+                    href={project.demo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-10 h-10 glass rounded-full flex items-center justify-center fg-1 transition-colors"
+                    onMouseEnter={(e) => (e.currentTarget.style.color = "var(--accent-color)")}
+                    onMouseLeave={(e) => (e.currentTarget.style.color = "")}
+                    aria-label="Live Demo"
+                  >
+                    <ExternalLink size={17} />
+                  </a>
                 </div>
-                <CardHeader>
-                  <CardTitle>{project.title}</CardTitle>
-                  <CardDescription>{project.description}</CardDescription>
-                </CardHeader>
-                <CardContent className="flex-grow">
-                  <div className="flex flex-wrap gap-2">
-                    {project.tech.map((tech) => (
-                      <Badge key={tech} variant="secondary">
-                        {tech}
-                      </Badge>
-                    ))}
-                  </div>
-                </CardContent>
-                <CardFooter className="flex gap-4">
-                  <Button variant="outline" size="sm" asChild>
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-2"
+              </div>
+
+              {/* Content */}
+              <div className="flex flex-col flex-grow p-6 gap-4">
+                <div className="flex-grow space-y-2">
+                  <h3
+                    className="font-semibold fg-1 text-lg leading-snug transition-colors duration-200 group-hover:text-emerald-600 dark:group-hover:text-emerald-400"
+                  >
+                    {project.title}
+                  </h3>
+                  <p className="fg-3 text-sm leading-relaxed">{project.description}</p>
+                </div>
+
+                {/* Tech badges */}
+                <div className="flex flex-wrap gap-2">
+                  {project.tech.map((t) => (
+                    <span
+                      key={t}
+                      className="px-2.5 py-0.5 rounded-full glass-accent text-xs font-medium"
+                      style={{ color: "var(--accent-color)" }}
                     >
-                      <Github className="h-4 w-4" />
-                      Code
-                    </a>
-                  </Button>
-                  <Button size="sm" asChild>
-                    <a
-                      href={project.demo}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-2"
-                    >
-                      <ExternalLink className="h-4 w-4" />
-                      Demo
-                    </a>
-                  </Button>
-                </CardFooter>
-              </Card>
+                      {t}
+                    </span>
+                  ))}
+                </div>
+
+                {/* Footer */}
+                <div className="flex items-center gap-5 pt-2 border-t border-black/5 dark:border-white/5">
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-1.5 fg-3 text-sm transition-colors"
+                    onMouseEnter={(e) => (e.currentTarget.style.color = "var(--accent-color)")}
+                    onMouseLeave={(e) => (e.currentTarget.style.color = "")}
+                  >
+                    <Github size={13} /> Source
+                  </a>
+                  <a
+                    href={project.demo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-1.5 fg-3 text-sm transition-colors"
+                    onMouseEnter={(e) => (e.currentTarget.style.color = "var(--accent-color)")}
+                    onMouseLeave={(e) => (e.currentTarget.style.color = "")}
+                  >
+                    <ExternalLink size={13} /> Live Demo
+                  </a>
+                </div>
+              </div>
             </motion.div>
           ))}
         </div>
       </div>
     </section>
-  )
+  );
 }

@@ -1,132 +1,187 @@
-"use client"
+"use client";
 
-import { motion } from 'framer-motion'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Label } from "@/components/ui/label"
-import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
-import { Button } from "@/components/ui/button"
-import { Send } from "lucide-react"
-import { useToast } from "@/hooks/use-toast"
-import { useState } from "react"
+import { useState } from "react";
+import { motion } from "framer-motion";
+import { Mail, Github, Linkedin, MapPin, Send } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
+import { Toaster } from "@/components/ui/toaster";
+
+const contactInfo = [
+  { icon: Mail, label: "Email", value: "nebam0667@gmail.com", href: "mailto:nebam0667@gmail.com" },
+  { icon: Github, label: "GitHub", value: "github.com/Marco6792", href: "https://github.com/Marco6792" },
+  { icon: Linkedin, label: "LinkedIn", value: "linkedin.com/in/marco223", href: "https://linkedin.com/in/marco223" },
+  { icon: MapPin, label: "Location", value: "Available Worldwide", href: null },
+];
 
 export function Contact() {
-  const { toast } = useToast()
-  const [isLoading, setIsLoading] = useState(false)
+  const { toast } = useToast();
+  const [isLoading, setIsLoading] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setIsLoading(true)
+    e.preventDefault();
+    setIsLoading(true);
 
-    const form = e.target as HTMLFormElement
-    const formData = new FormData(form)
+    const form = e.target as HTMLFormElement;
+    const formData = new FormData(form);
     const data = {
-      name: formData.get('name'),
-      email: formData.get('email'),
-      message: formData.get('message'),
-    }
+      name: formData.get("name"),
+      email: formData.get("email"),
+      message: formData.get("message"),
+    };
 
     try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
-      })
+      });
 
       if (response.ok) {
-        toast({
-          title: "Message sent!",
-          description: "Thank you for reaching out. I'll get back to you soon!",
-          variant: "default",
-        })
-        form.reset()
+        toast({ title: "Message sent!", description: "I'll get back to you soon." });
+        form.reset();
       } else {
-        throw new Error('Failed to send message')
+        throw new Error("Failed");
       }
     } catch {
-      toast({
-        title: "Error",
-        description: "Something went wrong. Please try again later.",
-        variant: "destructive",
-      })
+      toast({ title: "Error", description: "Something went wrong. Please try again.", variant: "destructive" });
     } finally {
-      setIsLoading(false)
+      setIsLoading(false);
     }
-  }
+  };
 
   return (
-    <section id="contact" className="py-20">
-      <div className="container mx-auto px-4">
+    <section id="contact" className="py-24 relative">
+      <div className="max-w-6xl mx-auto px-6">
+        {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="max-w-xl mx-auto"
+          className="text-center mb-16"
         >
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-3xl text-center">Get in Touch</CardTitle>
-              <CardDescription className="text-center">
-                Have a question or want to work together? Feel free to reach out!
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div className="space-y-2">
-                  <Label htmlFor="name">Name</Label>
-                  <Input
-                    id="name"
-                    name="name"
-                    placeholder="John Doe"
-                    required
-                  />
-                </div>
-                
-                <div className="space-y-2">
-                  <Label htmlFor="email">Email</Label>
-                  <Input
-                    type="email"
-                    id="email"
-                    name="email"
-                    placeholder="john@example.com"
-                    required
-                  />
-                </div>
-                
-                <div className="space-y-2">
-                  <Label htmlFor="message">Message</Label>
-                  <Textarea
-                    id="message"
-                    name="message"
-                    placeholder="Your message here..."
-                    rows={4}
-                    required
-                  />
-                </div>
-                
-                <Button type="submit" className="w-full" disabled={isLoading}>
-                  {isLoading ? (
-                    <span className="flex items-center">
-                      <svg className="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                        <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                        <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                      </svg>
-                      Sending...
-                    </span>
-                  ) : (
-                    <>
-                      <Send className="mr-2 h-4 w-4" />
-                      Send Message
-                    </>
-                  )}
-                </Button>
-              </form>
-            </CardContent>
-          </Card>
+          <p className="section-label">{"// get_in_touch"}</p>
+          <h2 className="text-4xl md:text-5xl font-bold gradient-text">Let&apos;s Work Together</h2>
+          <p className="fg-3 mt-3 text-base">Have a project in mind? Let&apos;s talk.</p>
         </motion.div>
+
+        <div className="grid md:grid-cols-5 gap-8 max-w-5xl mx-auto">
+          {/* Contact info column */}
+          <motion.div
+            initial={{ opacity: 0, x: -24 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            className="md:col-span-2 space-y-3"
+          >
+            {contactInfo.map((item, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.08 }}
+                className="glass rounded-2xl p-4 flex items-center gap-4 hover:border-emerald-500/20 transition-all group"
+              >
+                <div className="w-10 h-10 rounded-xl bg-emerald-500/10 flex items-center justify-center flex-shrink-0 group-hover:bg-emerald-500/20 transition-colors">
+                  <item.icon size={16} className="text-emerald-600 dark:text-emerald-400" />
+                </div>
+                <div>
+                  <p className="fg-4 text-xs uppercase tracking-wide font-mono">{item.label}</p>
+                  {item.href ? (
+                    <a
+                      href={item.href}
+                      target={item.href.startsWith("http") ? "_blank" : undefined}
+                      rel="noopener noreferrer"
+                      className="fg-2 text-sm transition-colors"
+                      onMouseEnter={(e) => (e.currentTarget.style.color = "var(--accent-color)")}
+                      onMouseLeave={(e) => (e.currentTarget.style.color = "")}
+                    >
+                      {item.value}
+                    </a>
+                  ) : (
+                    <span className="fg-2 text-sm">{item.value}</span>
+                  )}
+                </div>
+              </motion.div>
+            ))}
+
+            <motion.div
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.4 }}
+              className="glass-accent rounded-2xl p-6 mt-2"
+            >
+              <p className="font-semibold mb-1" style={{ color: "var(--accent-color)" }}>
+                Open to opportunities
+              </p>
+              <p className="fg-3 text-sm leading-relaxed">
+                Freelance, full-time, or contract — let&apos;s build something great.
+              </p>
+            </motion.div>
+          </motion.div>
+
+          {/* Form */}
+          <motion.div
+            initial={{ opacity: 0, x: 24 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.1 }}
+            className="md:col-span-3"
+          >
+            <form onSubmit={handleSubmit} className="glass rounded-2xl p-8 space-y-5">
+              <div className="grid sm:grid-cols-2 gap-5">
+                <div className="space-y-2">
+                  <label className="fg-4 text-xs font-mono uppercase tracking-wide">Name</label>
+                  <input
+                    type="text"
+                    name="name"
+                    required
+                    placeholder="Your name"
+                    className="w-full glass rounded-xl px-4 py-3 text-sm fg-1 placeholder:fg-4 focus:border-emerald-500/40 focus:outline-none transition-colors bg-transparent"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <label className="fg-4 text-xs font-mono uppercase tracking-wide">Email</label>
+                  <input
+                    type="email"
+                    name="email"
+                    required
+                    placeholder="your@email.com"
+                    className="w-full glass rounded-xl px-4 py-3 text-sm fg-1 placeholder:fg-4 focus:border-emerald-500/40 focus:outline-none transition-colors bg-transparent"
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <label className="fg-4 text-xs font-mono uppercase tracking-wide">Message</label>
+                <textarea
+                  name="message"
+                  required
+                  rows={5}
+                  placeholder="Tell me about your project..."
+                  className="w-full glass rounded-xl px-4 py-3 text-sm fg-1 placeholder:fg-4 focus:border-emerald-500/40 focus:outline-none transition-colors bg-transparent resize-none"
+                />
+              </div>
+
+              <button
+                type="submit"
+                disabled={isLoading}
+                className="w-full py-3.5 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 disabled:cursor-not-allowed text-white rounded-xl font-semibold text-sm transition-all duration-300 glow-sm hover:glow flex items-center justify-center gap-2"
+              >
+                {isLoading ? (
+                  <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                ) : (
+                  <>
+                    <Send size={15} /> Send Message
+                  </>
+                )}
+              </button>
+            </form>
+          </motion.div>
+        </div>
       </div>
+
+      <Toaster />
     </section>
-  )
+  );
 }

@@ -1,9 +1,9 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { useTheme } from "next-themes";
-import { Moon, Sun, Menu, X } from "lucide-react";
+import { Menu, X, Sun, Moon } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useTheme } from "next-themes";
 import Image from "next/image";
 
 const navItems = [
@@ -15,126 +15,113 @@ const navItems = [
 ];
 
 export function Navbar() {
-  const [mounted, setMounted] = useState(false);
-  const { theme, setTheme } = useTheme();
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  const { theme, setTheme } = useTheme();
 
   useEffect(() => {
     setMounted(true);
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
+    const handleScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  if (!mounted) return null;
-
   return (
-    <nav className="fixed w-full top-0 z-50 flex justify-center px-4">
-      <div
-        className={`relative max-w-2xl w-full rounded-full mt-4 transition-all duration-300 ${
-          scrolled ? "py-3" : "py-3"
-        }`}
-      >
-        {/* Backdrop */}
+    <motion.nav
+      initial={{ y: -80, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.6, ease: "easeOut" }}
+      className="fixed top-0 left-0 right-0 z-50"
+    >
+      <div className="max-w-6xl mx-auto px-6 pt-4">
         <div
-          className={`absolute inset-0 rounded-full transition-colors border ${
-            scrolled
-              ? "bg-white/60 dark:bg-slate-950/60 backdrop-blur-2xl shadow-lg"
-              : "bg-white/40 dark:bg-slate-950/40 backdrop-blur-3xl"
+          className={`flex items-center justify-between px-5 py-3 rounded-2xl transition-all duration-300 ${
+            scrolled ? "glass shadow-lg shadow-black/10" : "bg-transparent"
           }`}
-        />
+        >
+          {/* Logo */}
+          <a href="#home" className="flex items-center gap-3 group">
+            <div className="relative w-8 h-8 rounded-full overflow-hidden ring-2 ring-emerald-500/30 group-hover:ring-emerald-400/60 transition-all duration-300">
+              <Image
+                src="/Gemini_Generated_Image_uzdjshuzdjshuzdj.png"
+                alt="Marco"
+                fill
+                className="object-cover"
+              />
+            </div>
+            <span className="font-bold text-lg gradient-text">Marco</span>
+          </a>
 
-        {/* Content */}
-        <div className="relative z-10 px-6">
-          <div className="flex items-center justify-between">
-            {/* Profile and Logo */}
-            <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-full overflow-hidden">
-                <Image
-                  src="/Gemini_Generated_Image_uzdjshuzdjshuzdj.png"
-                  alt="Profile"
-                  width={32}
-                  height={32}
-                  className="object-cover"
-                />
-              </div>
+          {/* Desktop nav */}
+          <div className="hidden md:flex items-center gap-1">
+            {navItems.map((item) => (
               <a
-                href="#"
-                className="text-lg font-medium font-['Poppins'] bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-blue-400"
+                key={item.name}
+                href={item.href}
+                className="relative px-4 py-1.5 text-sm fg-2 hover:fg-1 transition-colors duration-200 group"
               >
-                Marco
+                {item.name}
+                <span className="absolute bottom-0 left-4 right-4 h-px bg-emerald-500 scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
               </a>
-            </div>
+            ))}
+          </div>
 
-            {/* Desktop Navigation */}
-            <div className="hidden md:flex items-center space-x-6">
-              {navItems.map((item) => (
-                <a
-                  key={item.name}
-                  href={item.href}
-                  className="text-sm font-['Poppins'] font-medium text-gray-700 dark:text-gray-200 hover:text-blue-500 dark:hover:text-blue-400 transition-colors"
-                >
-                  {item.name}
-                </a>
-              ))}
-            </div>
-
-            {/* Mobile Theme Toggle and Menu Button */}
-            <div className="md:hidden flex items-center gap-2">
+          {/* Right side: theme toggle + CTA */}
+          <div className="flex items-center gap-2">
+            {mounted && (
               <button
                 onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-                className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+                aria-label="Toggle theme"
+                className="p-2 rounded-full glass fg-2 hover:fg-1 transition-colors duration-200"
               >
-                {theme === "dark" ? <Sun size={20} /> : <Moon size={20} />}
+                {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
               </button>
-              <button
-                className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
-                onClick={() => setIsOpen(!isOpen)}
-              >
-                {isOpen ? <X size={20} /> : <Menu size={20} />}
-              </button>
-            </div>
-
-            {/* Desktop Theme Toggle */}
-            <div className="hidden md:block">
-              <button
-                onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-                className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
-              >
-                {theme === "dark" ? <Sun size={20} /> : <Moon size={20} />}
-              </button>
-            </div>
+            )}
+            <a
+              href="#contact"
+              className="hidden md:inline-flex items-center px-5 py-2 rounded-full glass-accent text-sm font-medium transition-all duration-300"
+              style={{ color: "var(--accent-color)" }}
+            >
+              Hire Me
+            </a>
+            <button
+              className="md:hidden p-2 fg-2 hover:fg-1 transition-colors"
+              onClick={() => setIsOpen(!isOpen)}
+              aria-label="Toggle menu"
+            >
+              {isOpen ? <X size={20} /> : <Menu size={20} />}
+            </button>
           </div>
         </div>
-      </div>
 
-      {/* Mobile Menu */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            className="absolute top-full left-0 right-0 mt-2 p-4 bg-white/80 dark:bg-slate-950/80 backdrop-blur-lg rounded-2xl mx-4 shadow-lg"
-          >
-            <div className="flex flex-col space-y-4">
+        {/* Mobile menu */}
+        <AnimatePresence>
+          {isOpen && (
+            <motion.div
+              initial={{ opacity: 0, y: -8, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -8, scale: 0.98 }}
+              transition={{ duration: 0.18 }}
+              className="mt-2 glass rounded-2xl p-3"
+            >
               {navItems.map((item) => (
                 <a
                   key={item.name}
                   href={item.href}
-                  className="text-sm font-['Poppins'] font-medium text-gray-700 dark:text-gray-200 hover:text-blue-500 dark:hover:text-blue-400 transition-colors"
                   onClick={() => setIsOpen(false)}
+                  className="block px-4 py-2.5 text-sm fg-2 rounded-xl transition-colors"
+                  style={{ ["--hover-color" as string]: "var(--accent-color)" }}
+                  onMouseEnter={(e) => (e.currentTarget.style.color = "var(--accent-color)")}
+                  onMouseLeave={(e) => (e.currentTarget.style.color = "")}
                 >
                   {item.name}
                 </a>
               ))}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </nav>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+    </motion.nav>
   );
 }
