@@ -7,7 +7,7 @@ import { useToast } from "@/hooks/use-toast";
 import { Toaster } from "@/components/ui/toaster";
 
 const contactInfo = [
-  { icon: Mail, label: "Email", value: "marco@example.com", href: "mailto:marco@example.com" },
+  { icon: Mail, label: "Email", value: "nebam0667@gmail.com", href: "mailto:nebam0667@gmail.com" },
   { icon: Github, label: "GitHub", value: "github.com/Marco6792", href: "https://github.com/Marco6792" },
   { icon: Linkedin, label: "LinkedIn", value: "linkedin.com/in/marco223", href: "https://linkedin.com/in/marco223" },
   { icon: MapPin, label: "Location", value: "Available Worldwide", href: null },
